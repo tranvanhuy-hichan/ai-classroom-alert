@@ -40,8 +40,11 @@ def load_face_landmarker(path):
         print(f"[i] Đang tải mô hình khuôn mặt về {path} ...")
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         urllib.request.urlretrieve(FACE_MODEL_URL, path)
+    # Đọc file bằng Python rồi truyền buffer: MediaPipe (C++) trên Windows không mở được
+    # đường dẫn có ký tự Unicode (vd. thư mục "lớp học").
+    model_bytes = Path(path).read_bytes()
     return vision.FaceLandmarker.create_from_options(vision.FaceLandmarkerOptions(
-        base_options=BaseOptions(model_asset_path=str(path)), output_face_blendshapes=True,
+        base_options=BaseOptions(model_asset_buffer=model_bytes), output_face_blendshapes=True,
         num_faces=1, running_mode=vision.RunningMode.IMAGE))
 
 

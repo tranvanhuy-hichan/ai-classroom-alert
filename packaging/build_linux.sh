@@ -4,7 +4,7 @@
 # Kết quả: dist/lophocai_<phiên bản>_amd64.deb  và  dist/LopHocAI-linux-x64.tar.gz
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VERSION="${VERSION:-1.0.0}"
+VERSION="${VERSION:-1.0.1}"
 PY="${PY:-.venv-build/bin/python}"
 
 echo "==> Tạo biểu tượng"

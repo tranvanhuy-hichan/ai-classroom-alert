@@ -35,7 +35,11 @@ class EventLogger:
         tag = f"_{re.sub(r'[^A-Za-z0-9]', '', cam_id)}" if cam_id else ""
         if self.save_snapshots:
             snap = str(self.snap_dir / f"{now:%Y%m%d_%H%M%S}{tag}_id{alert['id']}_{alert['behavior']}.jpg")
-            cv2.imwrite(snap, frame)
+            # imencode + tofile thay cho imwrite: imwrite trên Windows âm thầm thất bại
+            # nếu đường dẫn có ký tự Unicode (vd. thư mục "lớp học").
+            ok, buf = cv2.imencode(".jpg", frame)
+            if ok:
+                buf.tofile(snap)
         with self.lock:
             self.writer.writerow([now.isoformat(timespec="seconds"), alert["id"],
                                   BEHAVIOR_NAMES[alert["behavior"]], f"{alert['duration']:.1f}", snap,
